@@ -130,15 +130,15 @@ function loadExperience() {
       position: "Full Stack Developer",
       company: "MainCrafts Technologies",
       details:
-        "Worked on full-stack web development, contributing to responsive UI, API integration, and team-based project delivery.",
+        "Built responsive full-stack features, integrated APIs, and collaborated in a team-driven development environment.",
     },
 
     {
-      year: "15 Nov 2025 - 15 May 2026  (6 Months)",
+      year: "15 Nov 2025 - 15 May 2026 (6 Months)",
       position: "Full Stack Developer",
       company: "Codec Technologies",
       details:
-        "Developed scalable web applications using modern frontend and backend technologies in an agile team environment.",
+        "Developed scalable web applications using modern frontend and backend technologies in an agile workflow.",
     },
 
     {
@@ -146,7 +146,7 @@ function loadExperience() {
       position: "Frontend Developer",
       company: "Cognifyz Technologies",
       details:
-        "Built responsive and interactive user interfaces with HTML, CSS, and JavaScript, focusing on clean design and usability.",
+        "Designed clean, responsive user interfaces using HTML, CSS, and JavaScript with a focus on usability.",
     },
   ];
 
@@ -176,20 +176,20 @@ function loadEducation() {
       degree: "Bachelor of Engineering (IT)",
       institution: "MVP's KBT College of Engineering, Nashik",
       details:
-        " Focused on web development, programming fundamentals, and problem solving through real-world projects.",
+        "Focused on web development, programming fundamentals, and DSA problem-solving.",
     },
     {
       date: "2022 - 2023",
       degree: "HSC",
       institution: "Moolji Jaitha College Of Arts and Science, Jalgaon",
       details:
-        "Science stream with strong foundation in mathematics and logical thinking.",
+        "Science background with strong math and logical reasoning skills.",
     },
     {
       date: "2020 - 2021",
       degree: "SSC",
       institution: "Lalji Narayanji Sarvjanik Vidyalaya, Jalgaon",
-      details: "Developed early interest in computers and technology.",
+      details: "Built early interest in computers and technology.",
     },
   ];
 
