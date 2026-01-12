@@ -12,7 +12,7 @@
 *{
     margin: 0;
     padding: 0;
-    box-sizing: border-box;  /* Saare chize define width ke andar he ho*/
+    box-sizing: border-box; 
     font-family: "Outfit", sans-serif;
 }
 
@@ -168,12 +168,12 @@ header{
 
     }
 
-    /* hide the menu toggle icon on large screens */
+    
     .menu-icon{
         display: none;
     }
 
-    /* ensure overlay doesn't appear on large screens */
+   
     #overlay{
         display: none !important;
         opacity: 0 !important;

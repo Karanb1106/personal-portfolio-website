@@ -5,17 +5,16 @@
   --disabled: #1f1f1f;
 }
 
-/* ================= CONTACT SECTION ================= */
 
 #contact.content.active {
   display: grid;
-  grid-template-columns: 1fr; /* Mobile */
+  grid-template-columns: 1fr; 
   gap: 3rem;
   width: 100%;
   margin: 2rem auto;
 }
 
-/* ================= CONTACT INFO ================= */
+
 
 .contact-info {
   display: flex;
@@ -36,7 +35,6 @@
   text-align: justify;
 }
 
-/* ================= CONTACT MEDIA ================= */
 
 .contact-media {
   display: grid;
@@ -77,7 +75,6 @@
   text-decoration: underline;
 }
 
-/* ================= FORM ================= */
 
 form {
   background: var(--disabled);
@@ -102,7 +99,7 @@ legend span {
   color: var(--orange);
 }
 
-/* ================= FORM FIELDS ================= */
+
 
 .fields {
   display: grid;
@@ -140,7 +137,7 @@ textarea::placeholder {
   margin: 1rem auto 0;
 }
 
-/* ================= TABLET & DESKTOP ================= */
+
 
 @media (min-width: 768px) {
   #contact.content.active {

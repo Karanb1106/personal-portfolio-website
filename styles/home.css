@@ -8,7 +8,7 @@
     margin: 2rem auto;
 }
 
-/* IMAGE */
+
 .img-container {
     width: 270px;
     height: 270px;
@@ -19,7 +19,6 @@
     align-items: center;
 }
 
-/* ROTATING BORDER */
 .img-container::before,
 .img-container::after {
     content: "";
@@ -52,7 +51,6 @@
     z-index: 2;
 }
 
-/* DETAILS */
 .details {
     display: flex;
     flex-direction: column;
@@ -88,7 +86,7 @@
     text-align: justify;
 }
 
-/* BUTTON + SOCIAL */
+
 .bottom {
     display: flex;
     flex-direction: column;
