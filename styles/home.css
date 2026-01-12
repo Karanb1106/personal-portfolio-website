@@ -27,8 +27,8 @@
     border-radius: 50%;
     background: conic-gradient(
         transparent 0deg,
-        var(--orange) 60deg,
-        transparent 90deg
+        var(--orange) 90deg,
+        transparent 140deg
     );
     animation: revolve 4s linear infinite;
 }
