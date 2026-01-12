@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Playwrite+NL:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root{
+    --primary :  #030a16;
+    --secondary : #323946;
+    --disabled : #fff3;
+    --green : #7cf03d;
+    --white : #fff;
+    --orange: #ff6600;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  /* Saare chize define width ke andar he ho*/
+    font-family: "Outfit", sans-serif;
+}
+
+body, html{
+    background-color: var(--primary);
+    color: var(--white);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    transition: all 0.3s ease;
+}
+
+body.no-scroll{
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.main-container{
+    max-width: 700px;
+    padding: 1rem;
+    margin: 0 auto;
+}
+
+.brand-info{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-info img{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+
+.brand-info h2{
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+#menu-toggle{
+    display: none;
+}
+
+.menu-icon{
+    font-size: 2rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#overlay{
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+#menu-toggle:checked ~ #overlay{
+    display: block;
+    opacity: 1;
+    pointer-events: none;
+    position: fixed;
+    top: 7rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(100dvh - 7rem);
+    background: var(--primary);
+    z-index: 999;
+}
+
+nav{
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 2rem 0;
+    z-index: 1001;
+    transform: translateX(150%);
+    transition: all 0.4s ease;
+}
+
+#menu-toggle:checked ~ nav{
+    transform: translateX(0%);
+}
+
+
+nav a{
+    text-align: center;
+    padding: 0.8rem;
+    font-size: 1.4rem;
+    border: 5px solid var(--secondary);
+    text-decoration: none;
+    border-radius: 10px;
+    color: var(--white);
+    opacity: 0;
+    transform: translateX(150%);
+    transition: all 0.4s ease;
+    margin-top: 15px;
+}
+
+#menu-toggle:checked ~ nav a{
+    opacity: 1;
+    transform: translateX(0%);
+    transition-delay: calc(var(--i) * 0.2s);
+}
+
+
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin: 1rem 0;
+    z-index: 1000;
+}
+
+.navlink.active{
+    color: var(--orange);
+}
+
+.content{
+    display: none;
+}
+
+.content.active{
+    display: block;
+}
+
+@media screen and (min-width: 1024px){
+    .main-container{
+        max-width: 950px;
+
+    }
+
+    header{
+        position: static;
+    }
+
+    .brand-info{
+        gap: 20px;
+
+    }
+
+    .brand-info img{
+        width: 90px;
+        height: 90px;
+    }
+
+    .brand-info h2{
+        font-size: 2.5rem;
+
+    }
+
+    /* hide the menu toggle icon on large screens */
+    .menu-icon{
+        display: none;
+    }
+
+    /* ensure overlay doesn't appear on large screens */
+    #overlay{
+        display: none !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    #menu-toggle{
+        pointer-events: none;
+        display: none;
+    }
+
+    nav{
+        display: flex;
+        position: static;
+        flex-direction: row;
+        gap: 2rem;
+        transform: translateX(0%);
+    }
+
+    nav a{
+        padding: 0;
+        font-size: 1.5rem;
+        border: none;
+        opacity: 1;
+        transform: translateX(0%);
+    }
+
+    nav a:hover{
+        color: orange;
+    }
+
+
+}
+
+
+@media screen and (width >= 1250px) {
+    .main-container{
+        max-width: 1200px;
+    }
+
+    .brand-info{
+        gap: 35px;
+    }
+
+    .brand-info img{
+        width: 110px;
+        height: 110px;
+    }
+
+    .brand-info h2{
+        font-size: 2rem;
+    }
+
+    nav{
+        gap: 2.5rem;
+    }
+
+    nav a{
+        font-size: 1.5rem;
+    }
+}
