@@ -2,17 +2,6 @@ const projectList = [
   {
     id: 1,
     number: "01",
-    title: "Personal Portfolio Website",
-    description:
-      "A personal portfolio website showcasing my projects, skills, and experience. Designed with a responsive layout, smooth navigation, and clean UI to create a strong professional presence.",
-    techStack: ["HTML", "CSS", "JavaScript"],
-    image: "assets/projects/portfolio.png",
-    liveLink: "https://karan-portfolio.netlify.app/",
-    githubLink: "https://github.com/Karanb1106",
-  },
-  {
-    id: 2,
-    number: "02",
     title: "AI Chatbot",
     description:
       "An AI-powered chatbot that delivers real-time responses using natural language processing. Integrated with the Hugging Face Inference API, featuring dynamic message handling and an intuitive user interface.",
@@ -22,8 +11,8 @@ const projectList = [
     githubLink: "https://github.com/Karanb1106",
   },
   {
-    id: 3,
-    number: "03",
+    id: 2,
+    number: "02",
     title: "URL Shortener",
     description:
       "A full-stack URL shortener application that converts long URLs into short, shareable links. Built with Next.js and MongoDB, featuring fast redirection, secure URL validation, and a scalable backend.",
@@ -33,8 +22,8 @@ const projectList = [
     githubLink: "https://github.com/Karanb1106",
   },
   {
-    id: 4,
-    number: "04",
+    id: 3,
+    number: "03",
     title: "Food Delivery Website",
     description:
       "A responsive food delivery web application with restaurant listings, menu browsing, cart functionality, and order management. Focused on clean design, smooth user experience, and mobile responsiveness.",
@@ -44,8 +33,8 @@ const projectList = [
     githubLink: "https://github.com/Karanb1106",
   },
   {
-    id: 5,
-    number: "05",
+    id: 4,
+    number: "04",
     title: "Todo List Application",
     description:
       "A task management application that allows users to create, edit, delete, and complete tasks. Uses local storage to persist data and improve daily productivity with a simple, intuitive interface.",
