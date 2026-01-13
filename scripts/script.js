@@ -126,8 +126,8 @@ function loadServices() {
 
 document.getElementById("download-cv").addEventListener("click", () => {
   const link = document.createElement("a");
-  link.href = "assets/cv/Karan_Bhavsar_CV.pdf";
-  link.download = "Karan_Bhavsar_CV";
+  link.href = "assets/cv/my-resume.pdf";
+  link.download = "my-resume";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
