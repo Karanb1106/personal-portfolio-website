@@ -1,4 +1,136 @@
-#projects.content.active{
+#projects.content.active {
+  display: block;
+  padding: 1rem;
+  perspective: 1200px;
+}
+
+/* Layout */
+.projects {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+/* ===== GLASS CARD ===== */
+.glass-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+/* Project Info */
+.project-info h3 {
+  font-size: 5rem;
+  -webkit-text-stroke: 1px var(--white);
+  color: transparent;
+}
+
+.project-info h4 {
+  font-size: 3rem;
+}
+
+.project-info p {
+  font-size: 1.3rem;
+  text-align: justify;
+}
+
+/* Tech Stack */
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.tech-stack span {
+  padding: 0.4rem 0.8rem;
+  background: rgba(255,165,0,0.15);
+  border-radius: 20px;
+  font-size: 1.1rem;
+  color: var(--orange);
+}
+
+/* Links */
+.links {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.links a,
+.arrows a {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
+  transition: all 0.3s ease;
+}
+
+.links a:hover,
+.arrows a:hover {
+  background: var(--orange);
+  color: var(--primary);
+  transform: translateZ(15px);
+}
+
+/* ===== 3D IMAGE CARD ===== */
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+}
+
+.carousel img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+
+/* Arrows */
+.arrows {
+  display: flex;
+  gap: 1.2rem;
+  align-self: center;
+}
+
+/* Disabled */
+.disabled-btn {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ===== DESKTOP ===== */
+@media screen and (width >= 1024px) {
+  .projects {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .carousel {
+    width: 50%;
+  }
+
+  .project-info {
+    width: 50%;
+  }
+}
+
+
+
+/* #projects.content.active{
     display: block;
     padding: 0.7rem;
 }
@@ -143,4 +275,4 @@
     }
 }
 
-
+ */

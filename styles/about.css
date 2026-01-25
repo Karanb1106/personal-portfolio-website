@@ -1,4 +1,358 @@
+/* ================= GLOBAL FIX ================= */
+
 html, body {
+  width: 100%;
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ================= ABOUT SECTION ================= */
+
+#about.content.active {
+  width: 100%;
+  margin: 2rem auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+/* ================= SIDEBAR (3D GLASS) ================= */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 450px;
+  margin: 0 auto;
+
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 1.5rem;
+
+  transform-style: preserve-3d;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.sidebar h3 {
+  font-size: 2rem;
+  transform: translateZ(30px);
+}
+
+.sidebar p {
+  font-size: 1.2rem;
+  text-align: justify;
+  transform: translateZ(20px);
+}
+
+/* ================= TABS (3D BUTTONS) ================= */
+
+.sidebar .tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transform-style: preserve-3d;
+}
+
+.sidebar .tabs span {
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border-radius: 8px;
+
+  background: rgba(50,57,70,0.7);
+  border: 2px solid transparent;
+  cursor: pointer;
+
+  transform-style: preserve-3d;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    color 0.3s ease;
+}
+
+.sidebar .tabs span:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+  transform: translateZ(25px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(255,102,0,0.4);
+}
+
+.tab.active {
+  border: 2px solid var(--orange) !important;
+  color: var(--orange);
+  transform: translateZ(30px);
+}
+
+/* ================= TAB CONTENT ================= */
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+
+  transform-style: preserve-3d;
+  animation: contentPop 0.6s ease forwards;
+}
+
+@keyframes contentPop {
+  from {
+    opacity: 0;
+    transform: translateZ(-120px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+  }
+}
+
+aside h2 span {
+  color: var(--orange);
+}
+
+/* ================= EXPERIENCE / EDUCATION ================= */
+
+.experience-list,
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.experience-list::-webkit-scrollbar,
+.education-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.experience-list::-webkit-scrollbar-thumb,
+.education-list::-webkit-scrollbar-thumb {
+  background: var(--orange);
+  border-radius: 10px;
+}
+
+/* ================= EXPERIENCE BOX (3D CARD) ================= */
+
+.experience-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem;
+  margin: 5px;
+
+  border-radius: 14px;
+  background: rgba(50,57,70,0.8);
+  cursor: pointer;
+
+  transform-style: preserve-3d;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.experience-box:hover {
+  transform: translateZ(40px) rotateX(6deg);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.6);
+  border: 2px solid var(--orange);
+}
+
+.experience-box h4 {
+  font-size: 1.4rem;
+}
+
+.experience-box h3 {
+  font-size: 1.3rem;
+  color: var(--orange);
+}
+
+.experience-box p {
+  text-align: justify;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ================= SKILLS ================= */
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.skills-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.skills-list::-webkit-scrollbar-thumb {
+  background: var(--orange);
+  border-radius: 10px;
+}
+
+/* ================= SKILL BOX (3D TILE) ================= */
+
+.skill-box {
+  height: 10rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  border: 2px solid var(--disabled);
+  cursor: pointer;
+
+  transform-style: preserve-3d;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.skill-box:hover {
+  transform: translateZ(35px) rotateY(10deg);
+  border-color: var(--orange);
+  box-shadow: 0 20px 40px rgba(255,102,0,0.4);
+}
+
+.skill-box img {
+  width: 3.5rem;
+}
+
+.skill-box span {
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ================= ABOUT ME ================= */
+
+.my-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.my-info::-webkit-scrollbar {
+  width: 6px;
+}
+
+.my-info::-webkit-scrollbar-thumb {
+  background-color: var(--orange);
+  border-radius: 10px;
+}
+
+/* ================= INFO BOX (GLASS + DEPTH) ================= */
+
+.info-box {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(50,57,70,0.85);
+
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.info-box:hover {
+  transform: translateZ(30px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.info-box span:first-child {
+  color: var(--orange);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media screen and (min-width: 768px) {
+
+  #about.content.active {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3rem;
+  }
+
+  .sidebar {
+    grid-column: span 3;
+  }
+
+  .tab-content.active {
+    grid-column: span 4;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .skills-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  #about.content.active {
+    gap: 5rem;
+  }
+
+  .experience-box h3 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ================= MOBILE SCROLL FIX ================= */
+
+@media screen and (max-width: 767px) {
+
+  body {
+    overflow-y: auto !important;
+  }
+
+  .experience-list,
+  .education-list,
+  .skills-list,
+  .my-info {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* html, body {
   width: 100%;
   height: auto !important;
   min-height: 100%;
@@ -331,26 +685,24 @@ aside h2 span {
   padding: 1rem;
 }
 
-/* Scrollbar width */
 .education-list::-webkit-scrollbar {
   width: 6px;
 }
 
-/* Scrollbar track */
+
 .education-list::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* Scrollbar thumb (ORANGE) */
+
 .education-list::-webkit-scrollbar-thumb {
   background: var(--orange);
   border-radius: 10px;
 }
 
-/* Hover effect */
+
 .education-list::-webkit-scrollbar-thumb:hover {
-  background: #ff8c00; /* darker orange */
-}
+  background: #ff8c00; 
 
 
 
@@ -395,7 +747,7 @@ aside h2 span {
     font-size: 1rem;
     font-weight: 600;
     text-align: center;
-    color: var(--text); /* ya white */
+    color: var(--text); 
 }
 
 
@@ -569,7 +921,7 @@ aside h2 span {
     font-size: 1rem;
     font-weight: 600;
     text-align: center;
-    color: var(--text); /* ya white */
+    color: var(--text); 
 }
 
 
@@ -620,14 +972,13 @@ aside h2 span {
   flex-direction: column;
   gap: 1.2rem;
 
-  max-height: 280px;          /* adjust height as needed */
-  overflow-y: auto;           /* enable vertical scroll */
-  padding-right: 6px;         /* space for scrollbar */
+  max-height: 280px;         
+  overflow-y: auto;          
+  padding-right: 6px;        
 }
 
-/* ================= SCROLLBAR STYLING ================= */
 
-/* Chrome, Edge, Safari */
+
 .my-info::-webkit-scrollbar {
   width: 6px;
   
@@ -644,12 +995,12 @@ aside h2 span {
   
 }
 
-/* Firefox */
+
 .my-info {
   
 }
 
-/* ================= INFO BOX ================= */
+
 
 .info-box {
   display: flex;
@@ -668,12 +1019,12 @@ aside h2 span {
 
 @media screen and (max-width: 767px) {
 
-  /* allow full page scroll */
+
   body {
     overflow-y: auto !important;
   }
 
-  /* disable inner scroll containers */
+
   .experience-list,
   .education-list,
   .skills-list,
@@ -682,7 +1033,7 @@ aside h2 span {
     overflow-y: visible !important;
   }
 
-  /* allow tab content to expand */
+ 
   .tab-content.active,
   #about.content.active {
     height: auto !important;
@@ -754,4 +1105,4 @@ aside h2 span {
     .experience-box h3 {
         font-size: 1.8rem;
     }
-} 
+}  */

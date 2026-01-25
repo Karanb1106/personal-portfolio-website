@@ -1,5 +1,297 @@
 @import url('https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Playwrite+NL:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 
+/* ================= ROOT ================= */
+:root{
+    --primary :  #030a16;
+    --secondary : #323946;
+    --disabled : #fff3;
+    --green : #7cf03d;
+    --white : #fff;
+    --orange: #ff6600;
+}
+
+/* ================= RESET ================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+    font-family: "Outfit", sans-serif;
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+/* ================= GLOBAL 3D ================= */
+html{
+    perspective: 1200px;
+}
+
+body, html{
+    background-color: var(--primary);
+    color: var(--white);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+body.no-scroll{
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* ================= CONTAINER ================= */
+.main-container{
+    max-width: 700px;
+    padding: 1rem;
+    margin: 0 auto;
+    transform-style: preserve-3d;
+}
+
+/* ================= HEADER ================= */
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin: 1rem 0;
+    z-index: 1000;
+    transform-style: preserve-3d;
+    backdrop-filter: blur(14px);
+    background: rgba(255,255,255,0.03);
+    border-radius: 16px;
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.5),
+        inset 0 0 30px rgba(255,255,255,0.03);
+}
+
+/* ================= BRAND ================= */
+.brand-info{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-info img{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.brand-info img:hover{
+    transform: translateZ(50px) rotateY(10deg);
+    box-shadow: 0 25px 40px rgba(0,0,0,0.6);
+}
+
+.brand-info h2{
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+/* ================= MENU ================= */
+#menu-toggle{
+    display: none;
+}
+
+.menu-icon{
+    font-size: 2rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* ================= OVERLAY ================= */
+#overlay{
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+#menu-toggle:checked ~ #overlay{
+    display: block;
+    opacity: 1;
+    pointer-events: none;
+    position: fixed;
+    top: 7rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(100dvh - 7rem);
+    background: var(--primary);
+    z-index: 999;
+}
+
+/* ================= NAV ================= */
+nav{
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 2rem 0;
+    z-index: 1001;
+    transform: translateX(150%);
+    transition: all 0.4s ease;
+}
+
+#menu-toggle:checked ~ nav{
+    transform: translateX(0%);
+}
+
+nav a{
+    text-align: center;
+    padding: 0.8rem;
+    font-size: 1.4rem;
+    border: 5px solid var(--secondary);
+    text-decoration: none;
+    border-radius: 10px;
+    color: var(--white);
+    opacity: 0;
+    transform: translateX(150%);
+    transition: 
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        color 0.3s ease;
+    margin-top: 15px;
+    transform-style: preserve-3d;
+}
+
+#menu-toggle:checked ~ nav a{
+    opacity: 1;
+    transform: translateX(0%);
+    transition-delay: calc(var(--i) * 0.2s);
+}
+
+nav a:hover{
+    transform: translateZ(35px) scale(1.1);
+    box-shadow: 0 12px 30px rgba(255,102,0,0.4);
+}
+
+.navlink.active{
+    color: var(--orange);
+}
+
+/* ================= CONTENT ================= */
+.content{
+    display: none;
+    opacity: 0;
+    transform: translateZ(-120px) scale(0.9);
+    transition: all 0.8s ease;
+}
+
+.content.active{
+    display: block;
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+}
+
+/* ================= BUTTONS ================= */
+.btn{
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover{
+    transform: translateZ(30px) scale(1.1);
+    box-shadow: 0 18px 40px rgba(124,240,61,0.5);
+}
+
+/* ================= 3D CARDS ================= */
+.service-list > div,
+.projects > div,
+.experience-list > div,
+.education-list > div{
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(16px);
+    border-radius: 18px;
+    padding: 20px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.service-list > div:hover,
+.projects > div:hover{
+    transform: rotateX(8deg) rotateY(-8deg) translateZ(50px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+/* ================= DESKTOP ================= */
+@media screen and (min-width: 1024px){
+    .main-container{
+        max-width: 950px;
+    }
+
+    header{
+        position: static;
+    }
+
+    .brand-info{
+        gap: 20px;
+    }
+
+    .brand-info img{
+        width: 90px;
+        height: 90px;
+    }
+
+    .brand-info h2{
+        font-size: 2.5rem;
+    }
+
+    .menu-icon{
+        display: none;
+    }
+
+    #overlay{
+        display: none !important;
+    }
+
+    nav{
+        display: flex;
+        position: static;
+        flex-direction: row;
+        gap: 2rem;
+        transform: translateX(0%);
+    }
+
+    nav a{
+        padding: 0;
+        font-size: 1.5rem;
+        border: none;
+        opacity: 1;
+        transform: translateX(0%);
+    }
+}
+
+/* ================= LARGE SCREENS ================= */
+@media screen and (width >= 1250px){
+    .main-container{
+        max-width: 1200px;
+    }
+
+    .brand-info{
+        gap: 35px;
+    }
+
+    .brand-info img{
+        width: 110px;
+        height: 110px;
+    }
+
+    nav{
+        gap: 2.5rem;
+    }
+
+    nav a{
+        font-size: 1.5rem;
+    }
+}
+
+
+/* @import url('https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Playwrite+NL:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
 :root{
     --primary :  #030a16;
     --secondary : #323946;
@@ -234,4 +526,4 @@ header{
     nav a{
         font-size: 1.5rem;
     }
-}
+} */
